@@ -127,3 +127,60 @@ select * from emp;
 update emp set location= "thane";
 
 alter table emp add location varchar(50);
+alter table emp add title varchar(10);
+
+update emp set title ="Mr";
+update emp set title ="Mrs" where gender ="female";
+update emp set salary =55000 where fullname ="Mary Smith";
+
+select * from emp;
+
+delete from emp where EmployeeId ="1005";
+select * from emp order by fullname;
+select * from emp order by fullname desc;
+select * from emp order by salary desc;
+select * from emp order by age desc;
+select * from emp order by EmployeeId desc;
+select * from emp order by EmployeeId asc;
+
+-- use limit 
+
+select * from emp limit 3;
+select * from emp order by fullname limit 3;
+select * from emp limit 3,3;
+select * from emp limit 2,5;
+select * from emp limit 5 offset 2;
+select * from emp where EmployeeId %2=0; 
+select fullname , salary , (salary*0.05) as bonus from emp;
+select max(salary) from emp;
+select min(salary) from emp;
+select avg(salary) from emp;
+select sum(salary) from emp;  
+select * from emp where EmployeeId %3=1;
+
+select * from projects;
+
+select * from projects where EmployeeId is not null;
+
+-- group by  --
+
+select * from emp;
+
+select Dept ,count(*) from emp group by Dept;
+select Gender ,count(Gender) from emp group by Gender;
+select Dept ,sum(salary) from emp group by Dept;
+select Dept ,avg(age) from emp group by Dept;
+select dept ,avg(salary) from emp group by Dept;
+
+-- Truncate Formula --  
+select truncate(123.456664,-1);
+
+select Dept , truncate(avg(Age),0) from emp group by Dept;
+select Dept , truncate(avg(Age),1) from emp group by Dept;
+select Dept , truncate(avg(Age),2) from emp group by Dept;
+select Dept , truncate(avg(Age),-1) from emp group by Dept;
+
+
+
+
+
