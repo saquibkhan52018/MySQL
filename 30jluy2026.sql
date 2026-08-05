@@ -172,13 +172,153 @@ select Dept ,sum(salary) from emp group by Dept;
 select Dept ,avg(age) from emp group by Dept;
 select dept ,avg(salary) from emp group by Dept;
 
--- Truncate Formula --  
+-- Truncate Formula -- 
+ 
 select truncate(123.456664,-1);
-
 select Dept , truncate(avg(Age),0) from emp group by Dept;
 select Dept , truncate(avg(Age),1) from emp group by Dept;
 select Dept , truncate(avg(Age),2) from emp group by Dept;
 select Dept , truncate(avg(Age),-1) from emp group by Dept;
+
+select * from emp;
+
+-- Distinct Unique value --  
+
+select distinct fullname from emp;
+select distinct dept from emp;
+select distinct dept , gender from emp;
+select distinct gender,dept from emp;
+
+-- Between formula --  
+
+select * from emp where age not in (23,28);
+select * from emp where salary between 25000 and 45000;
+select * from emp where Age between 25 and 35;
+
+-- show me all record of emp , whose age is either 25 or 28 
+
+select * from emp where EmployeeId in (1001,1002,1005,1007);
+select * from emp where age not in (25,28,30,32);
+
+-- LIKE fullname ('A%') Operator --  
+
+select * from emp where fullname like 'A%';
+select * from emp where fullname like 'P%';
+select * from emp where fullname like '%y';
+select * from emp where fullname like '%I%';
+select * from emp where fullname like '_A%';
+select * from emp where fullname like '__I%';
+select * from emp where fullname like '__u%';
+select * from emp where fullname like '%n___';
+select * from emp where fullname like '%n__';
+select * from emp where gender like '_a%';
+
+-- LIKE fullname ('A%') Operator -- 
+select * from emp where gender  not like 'A%';
+
+select * from emp;
+select * from projects;
+select * from projects where EmployeeId is null;
+select * from projects where EmployeeId is not null;
+
+select * from emp limit 5;
+select dept from emp group by dept;
+select dept , count(*) from emp group by dept;
+select dept , avg(salary) from emp where salary  group by dept;
+select dept , count(*) from emp group by dept having count(*)>2;
+select dept , count(*) from emp group by dept having count(*)=2;
+select Gender , sum(salary) from emp group by Gender having sum(salary)>30000;
+select * from emp;
+
+select * from address;
+
+select state , count(*) from Address group by State;
+select city ,count(*) from Address group by city having count(*);
+
+select * from projects;
+select datediff(enddate,startdate) as duration,count(*) from projects group by datediff(enddate,startdate);
+
+select datediff(enddate,startdate) as duration,count(*) from projects group by datediff(enddate,startdate) having count(*)>=2;
+
+select datediff(enddate,startdate) as duration,count(*) from projects where EmployeeID >1004 
+group by datediff(enddate,startdate) having count(*)>=2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
